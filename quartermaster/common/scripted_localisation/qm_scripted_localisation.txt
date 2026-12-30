@@ -1,0 +1,67 @@
+defined_text = {
+	name = GetQMLastProject
+	text = {
+		trigger = { has_country_flag = qm_last_project_rail }
+		localization_key = qm_project_rail
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_rail_upgrade }
+		localization_key = qm_project_rail_upgrade
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_supply_hub }
+		localization_key = qm_project_supply_hub
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_infrastructure }
+		localization_key = qm_project_infrastructure
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_air_base }
+		localization_key = qm_project_air_base
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_anti_air }
+		localization_key = qm_project_anti_air
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_civilian_factory }
+		localization_key = qm_project_civilian_factory
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_military_factory }
+		localization_key = qm_project_military_factory
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_project_refinery }
+		localization_key = qm_project_refinery
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = qm_project_none
+	}
+}
+
+defined_text = {
+	name = GetQMConstructionStatus
+	text = {
+		trigger = { has_country_flag = qm_last_cycle_built }
+		localization_key = qm_status_built
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_cycle_no_capacity }
+		localization_key = qm_status_no_capacity
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_cycle_below_score }
+		localization_key = qm_status_below_score
+	}
+	text = {
+		trigger = { has_country_flag = qm_last_cycle_no_candidate }
+		localization_key = qm_status_no_candidate
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = qm_status_not_run
+	}
+}

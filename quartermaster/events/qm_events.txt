@@ -1,0 +1,49 @@
+add_namespace = qm
+
+country_event = {
+	id = qm.1
+	title = qm.1.t
+	desc = qm.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = qm.1.a
+	}
+}
+
+country_event = {
+	id = qm.2
+	title = qm.2.t
+	desc = qm.2.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = qm.2.a
+	}
+}
+
+country_event = {
+	id = qm.3
+	title = qm.3.t
+	desc = qm.3.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = qm.3.a
+	}
+}
+
+country_event = {
+	id = qm.10
+	title = qm.10.t
+	desc = qm.10.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = qm.10.a
+	}
+}

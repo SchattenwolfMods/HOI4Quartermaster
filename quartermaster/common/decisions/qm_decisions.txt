@@ -1,0 +1,247 @@
+qm_category = {
+	qm_enable = {
+		icon = GFX_decision_generic_prepare_civil_war
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = qm_enabled }
+		}
+		available = { always = yes }
+		complete_effect = {
+			qm_clear_last_project_type = yes
+			capital_scope = { set_variable = { ROOT.qm_last_project_state = THIS } }
+			set_variable = { qm_last_project_score = 0 }
+			set_variable = { qm_last_cycle_capacity = 0 }
+			set_variable = { qm_last_cycle_projects = 0 }
+			set_variable = { qm_last_cycle_states_evaluated = 0 }
+			set_variable = { qm_last_cycle_eligible_evaluations = 0 }
+			set_variable = { qm_last_cycle_best_score = 0 }
+			set_variable = { qm_parallel_railway_active = 0 }
+			set_variable = { qm_last_railway_projects_completed = 0 }
+			set_variable = { qm_last_railway_projects_cancelled = 0 }
+			set_variable = { qm_last_railway_projects_added = 0 }
+			set_variable = { qm_last_cycle_min_score = 210 }
+			set_variable = { qm_parallel_railway_limit = 2 }
+			set_country_flag = qm_enabled
+			clr_country_flag = qm_logistics_cautious
+			clr_country_flag = qm_logistics_aggressive
+			set_country_flag = qm_logistics_standard
+			country_event = { id = qm.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_disable = {
+		icon = GFX_decision_generic_army_support
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			qm_disable_all_modules = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_run_now = {
+		icon = GFX_decision_generic_operation
+		fire_only_once = no
+		days_re_enable = 0
+		visible = {
+			has_country_flag = qm_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = qm_logistics_enabled
+						has_country_flag = qm_air_enabled
+						has_country_flag = qm_industry_enabled
+					}
+				}
+				qm_run_construction_cycle = yes
+			}
+			country_event = { id = qm.2 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_show_status = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		fire_only_once = no
+		days_re_enable = 0
+		visible = {
+			has_country_flag = qm_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			country_event = { id = qm.3 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_enable_logistics = {
+		icon = GFX_decision_generic_construction
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			NOT = { has_country_flag = qm_logistics_enabled }
+		}
+		available = { always = yes }
+		complete_effect = {
+			set_country_flag = qm_logistics_enabled
+			qm_assign_hub_provinces = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_disable_logistics = {
+		icon = GFX_decision_generic_construction
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_logistics_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_logistics_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_logistics_cautious = {
+		icon = GFX_decision_generic_construction
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_logistics_enabled
+			NOT = { has_country_flag = qm_logistics_cautious }
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_logistics_standard
+			clr_country_flag = qm_logistics_aggressive
+			set_country_flag = qm_logistics_cautious
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_logistics_standard = {
+		icon = GFX_decision_generic_construction
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_logistics_enabled
+			NOT = { has_country_flag = qm_logistics_standard }
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_logistics_cautious
+			clr_country_flag = qm_logistics_aggressive
+			set_country_flag = qm_logistics_standard
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_logistics_aggressive = {
+		icon = GFX_decision_generic_construction
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_logistics_enabled
+			NOT = { has_country_flag = qm_logistics_aggressive }
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_logistics_cautious
+			clr_country_flag = qm_logistics_standard
+			set_country_flag = qm_logistics_aggressive
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_enable_air = {
+		icon = GFX_decision_generic_air
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			NOT = { has_country_flag = qm_air_enabled }
+		}
+		available = { always = yes }
+		complete_effect = {
+			set_country_flag = qm_air_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_disable_air = {
+		icon = GFX_decision_generic_air
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_air_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_air_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_enable_industry = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			NOT = { has_country_flag = qm_industry_enabled }
+		}
+		available = { always = yes }
+		complete_effect = {
+			set_country_flag = qm_industry_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_disable_industry = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_industry_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_industry_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_enable_reports = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			NOT = { has_country_flag = qm_reports_enabled }
+		}
+		available = { always = yes }
+		complete_effect = {
+			set_country_flag = qm_reports_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	qm_disable_reports = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		fire_only_once = no
+		visible = {
+			has_country_flag = qm_enabled
+			has_country_flag = qm_reports_enabled
+		}
+		available = { always = yes }
+		complete_effect = {
+			clr_country_flag = qm_reports_enabled
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
